@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Django + HTMX Master</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8 bg-gray-100">
+    <h1 class="text-3xl font-bold mb-6">Contador de Interações (HTMX Partials)</h1>
+
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+        <h2 class="text-xl font-semibold mb-4">1. Interação por Clique (hx-post)</h2>
+
+        {% include 'core/_contador_partial.html' %}
+
+        <form>
+        {% csrf_token %}
+
+        <button
+            hx-post="{% url 'partial_contador' %}"
+            hx-target="#contador-container"
+            hx-swap="outerHTML"
+            class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded transition duration-150"
+        >
+            Clique para Incrementar (POST)
+        </button>
+    </form>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold mb-4">2. Interação por Preenchimento de Campo (hx-get)</h2>
+
+        <input
+            type="text"
+            name="texto"
+            placeholder="Comece a digitar aqui..."
+            hx-get="{% url 'partial_feedback' %}"
+            hx-trigger="keyup changed delay:500ms"
+            hx-target="#feedback-container"
+            hx-swap="outerHTML"
+            class="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-green-500"
+        />
+
+        {% include 'core/_feedback_partial.html' with message='Aguardando digitação...' %}
+    </div>
+
+</body>
+
+</html>
